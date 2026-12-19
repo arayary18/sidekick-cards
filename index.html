@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidekick Cards: Hood Edition — 999 collectible cards on Robinhood Chain</title>
+<meta name="description" content="999 maroon-and-gold relic cards on Robinhood Chain. Transfers open from the first mint — the contract has no pause and no lock. Commit-reveal rarity, 20% holder pool, 5% creator fee.">
+<style>
+:root{--maroon:#2a0a10;--maroon2:#43101a;--gold:#c9a227;--gold2:#e8c96a;--cream:#f3e9d2;--muted:#cbbfa3;--teal:#2dd4bf;--card:#3a0e16;--line:rgba(201,162,39,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--maroon);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+a{color:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(42,10,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:1.15rem;letter-spacing:.08em;color:var(--gold2);text-decoration:none}
+.logo b{color:var(--cream)}
+nav .links a{margin-left:22px;text-decoration:none;font-size:.95rem;color:var(--muted)}
+nav .links a:hover{color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:64px 0 48px}
+.eyebrow{letter-spacing:.28em;font-size:.78rem;color:var(--gold);text-transform:uppercase}
+h1{font-size:3.1rem;line-height:1.12;margin:14px 0}
+h1 .gold{color:var(--gold2)}
+.lede{color:var(--muted);font-size:1.12rem;max-width:34em}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.badge{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--gold2);background:rgba(201,162,39,.07)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;padding:13px 26px;border-radius:8px;text-decoration:none;font-weight:bold;letter-spacing:.03em}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a0a10}
+.btn-ghost{border:1px solid var(--gold);color:var(--gold2)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.hero img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+section{padding:52px 0;border-top:1px solid rgba(201,162,39,.18)}
+h2{font-size:2rem;margin-bottom:8px}h2 .gold{color:var(--gold2)}
+.sub{color:var(--muted);max-width:46em;margin-bottom:30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card img{width:100%;border-radius:10px;margin-bottom:16px}
+.card h3{color:var(--gold2);margin-bottom:6px}
+.card p,.card li{color:var(--muted);font-size:.98rem}
+.rarity-tag{display:inline-block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);background:var(--gold2);border-radius:4px;padding:2px 9px;margin-bottom:10px;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(201,162,39,.15)}
+th{color:var(--gold2);letter-spacing:.05em}
+td{color:var(--muted)}td:first-child{color:var(--cream);font-weight:bold}
+.free{color:var(--teal);font-weight:bold}
+ul.ticks{list-style:none}ul.ticks li{padding-left:28px;position:relative;margin-bottom:10px}
+ul.ticks li::before{content:"◆";position:absolute;left:4px;color:var(--gold)}
+ul.cross li::before{content:"✕";color:#e0655a}
+.hash{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;word-break:break-all;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--gold2)}
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:.92rem;color:var(--muted)}
+input{width:100%;padding:13px 14px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--cream);font-size:1rem}
+button.btn{border:none;cursor:pointer;font-family:inherit;font-size:1rem}
+.note{font-size:.88rem;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;color:var(--gold2);font-weight:bold}
+details p{color:var(--muted);margin-top:10px}
+footer{padding:40px 0 56px;border-top:1px solid rgba(201,162,39,.18);color:var(--muted);font-size:.9rem}
+
+.countdown{display:flex;gap:12px;margin:26px 0 6px;flex-wrap:wrap}
+.cd-box{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 0;width:82px;text-align:center}
+.cd-num{font-size:1.9rem;color:var(--gold2);font-weight:bold;line-height:1.1}
+.cd-lab{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.cd-phase{letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--gold)}
+
+/* ===== RELIC POLISH ===== */
+body{background:radial-gradient(1100px 520px at 78% -5%,rgba(201,162,39,.20),transparent 60%),radial-gradient(900px 500px at 8% 30%,rgba(45,212,191,.06),transparent 60%),var(--maroon)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay;z-index:1}
+.hero img{transition:transform .35s ease,box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
+.hero img:hover{box-shadow:0 34px 90px rgba(201,162,39,.35),0 24px 60px rgba(0,0,0,.6)}
+h1 .gold{background:linear-gradient(100deg,#a87f14,var(--gold2) 40%,#fff3c4 55%,var(--gold2) 70%,#a87f14);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,39,.25)}
+.card img{transition:transform .45s ease}
+.card:hover img{transform:scale(1.025)}
+.btn-gold{box-shadow:0 8px 26px rgba(201,162,39,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,39,.5)}
+.cd-box{box-shadow:inset 0 0 18px rgba(201,162,39,.12)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;background:rgba(0,0,0,.25)}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;animation:scroll 26s linear infinite;color:var(--gold2);letter-spacing:.22em;font-size:.82rem;text-transform:uppercase;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.orn{text-align:center;color:var(--gold);letter-spacing:1.2em;margin:6px 0 0;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:820px){.hero,.grid3,.grid2{grid-template-columns:1fr}h1{font-size:2.3rem}nav .links{display:none}}
+</style>
+<link rel="alternate" type="application/json" href="/agent.json" title="Agent manifest">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Sidekick Cards: Hood Edition",
+  "description": "999 collectible companion cards for AI agents on Robinhood Chain. Transfers open from mint #1; no pause, no transfer lock. Commit-reveal rarity, 20% holder pool, 5% creator fee.",
+  "category": "NFT collectible",
+  "brand": {
+    "@type": "Brand",
+    "name": "Sidekick Cards"
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "chainId",
+      "value": 4663
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "contract",
+      "value": "0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "supply",
+      "value": 999
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "creatorFeePercent",
+      "value": 5
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "transfersOpenFromFirstMint",
+      "value": true
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "allowlistStatus",
+      "value": "not_open"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free allowlist phase",
+      "price": "0",
+      "priceCurrency": "ETH",
+      "availability": "https://schema.org/PreOrder"
+    },
+    {
+      "@type": "Offer",
+      "name": "Public phase",
+      "price": "0.0001",
+      "priceCurrency": "ETH",
+      "availability": "https://schema.org/PreOrder"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">SIDEKICK <b>CARDS</b> · HOOD EDITION</a>
+<div class="links"><a href="#rarity">Rarity</a><a href="#mint">Mint</a><a href="#trust">Trust</a><a href="#pool">Holder Pool</a><a href="#agents">AI Agents</a><a href="#faq">FAQ</a><a href="https://github.com/arayary18/sidekick-cards" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+</nav></div></header>
+
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="eyebrow">Robinhood Chain · 999 cards · ERC-721</div>
+<h1>Companion cards for AI agents, <span class="gold">built the honest way.</span></h1>
+<p class="lede">Maroon-and-gold relic cards — sealed at mint, revealed from a rarity list committed on-chain before the sale. In a market full of locked collections, this contract has <b>no pause and no transfer lock at all</b>. Verify it yourself.</p>
+
+<div class="cd-phase" id="cdPhase">Allowlist opens in</div>
+<div class="countdown" aria-live="polite">
+<div class="cd-box"><div class="cd-num" id="cdD">--</div><div class="cd-lab">Days</div></div>
+<div class="cd-box"><div class="cd-num" id="cdH">--</div><div class="cd-lab">Hours</div></div>
+<div class="cd-box"><div class="cd-num" id="cdM">--</div><div class="cd-lab">Mins</div></div>
+<div class="cd-box"><div class="cd-num" id="cdS">--</div><div class="cd-lab">Secs</div></div>
+</div>
+<div class="badges">
+<span class="badge">🔓 Transfers open from mint #1</span>
+<span class="badge">✓ Verified contract</span>
+<span class="badge">🎲 Commit-reveal rarity</span>
+<span class="badge">🏆 20% holder pool</span>
+<span class="badge">Creator fee 5%</span>
+</div>
+<div class="cta">
+<a class="btn btn-gold" href="#wl">Join the allowlist</a>
+<a class="btn btn-ghost" href="#trust">How trust works</a>
+<a class="btn btn-ghost" data-opensea-btn aria-disabled="true">View on OpenSea</a>
+</div>
+<p class="note" id="cfgHeroNote" style="margin-top:14px">Mint not open yet. Contract address and commit hash will be published here before the sale — mint only from links on this page.</p>
+</div>
+<img src="https://ipfs.io/ipfs/bafybeihck45fhehseymduwjtq47g5pdhahuinu4m2x3rypexjulks3jtqa/140.webp" alt="Sidekick Cards Epic — golden relic guardian">
+</div>
+
+<div class="marquee"><div class="marquee-track"><span>999 Cards</span><span>◆</span><span>No Lock · No Pause</span><span>◆</span><span>Free 99</span><span>◆</span><span>Commit-Reveal</span><span>◆</span><span>20% Holder Pool</span><span>◆</span><span>Robinhood Chain</span><span>◆</span><span>999 Cards</span><span>◆</span><span>No Lock · No Pause</span><span>◆</span><span>Free 99</span><span>◆</span><span>Commit-Reveal</span><span>◆</span><span>20% Holder Pool</span><span>◆</span><span>Robinhood Chain</span><span>◆</span></div></div><section id="rarity">
+<h2>Three rarities. <span class="gold">One sealed deck.</span></h2>
+<p class="sub">Every card mints sealed. Rarity was fixed before the sale by a shuffled, hash-committed list — Common 700, Rare 249, Epic 50. Even a free minter can pull an Epic; every phase has identical odds.</p>
+<div class="grid3">
+<div class="card"><img src="https://ipfs.io/ipfs/bafybeihck45fhehseymduwjtq47g5pdhahuinu4m2x3rypexjulks3jtqa/1.webp" alt="Common Sidekick Card"><span class="rarity-tag">Common · 700</span><h3>The Loyal Robot</h3><p>Brass companion bots with backpacks, lanterns and leaf caps — the everyday sidekicks.</p></div>
+<div class="card"><img src="https://ipfs.io/ipfs/bafybeihck45fhehseymduwjtq47g5pdhahuinu4m2x3rypexjulks3jtqa/25.webp" alt="Rare Sidekick Card"><span class="rarity-tag">Rare · 249</span><h3>The Teal Watchers</h3><p>Owl-eyed sentinels in teal enamel and silver filigree, moon pendants and rune rings.</p></div>
+<div class="card"><img src="https://ipfs.io/ipfs/bafybeihck45fhehseymduwjtq47g5pdhahuinu4m2x3rypexjulks3jtqa/140.webp" alt="Epic Sidekick Card"><span class="rarity-tag">Epic · 50</span><h3>The Golden Relics</h3><p>Crowned golden guardians in radiant celestial gold — 5% of the deck, never for sale separately.</p></div>
+</div>
+</section>
+
+<section id="mint">
+<h2>Mint phases — <span class="gold">priced in pocket change</span></h2>
+<p class="sub">Allowlist is open for <b>24 hours only, first come first served</b> — registration order decides your phase: first 99 mint free, next 300 GTD, next 300 FCFS. One wallet, one slot. No connect, no signature, no follow-to-enter — just wallet + email.</p>
+<table>
+<tr><th>Phase</th><th>Supply</th><th>Price</th><th>Max / wallet</th><th>Who</th></tr>
+<tr><td>Free “Gercep”</td><td>99</td><td class="free">FREE (gas only)</td><td>1</td><td>Allowlist #1–99</td></tr>
+<tr><td>GTD</td><td>300</td><td>0.00005 ETH</td><td>3</td><td>Allowlist #100–399</td></tr>
+<tr><td>FCFS</td><td>300</td><td>0.00008 ETH</td><td>3</td><td>Allowlist #400–699</td></tr>
+<tr><td>Public</td><td>300</td><td>0.0001 ETH</td><td>3</td><td>Everyone</td></tr>
+</table>
+<p class="note" style="margin-top:14px">Sold out gross: 0.069 ETH. 20% goes to the Holder Pool. Unsold phase quota may roll into the next phase; total supply is hard-capped at 999.</p>
+</section>
+
+<section id="trust">
+<h2>Trust you can <span class="gold">check, not just read</span></h2>
+<p class="sub">Recent Robinhood drops locked new tokens so only early insiders could sell into the offers. We removed the lock entirely — the functions do not exist in the contract.</p>
+<div class="grid2">
+<div class="card"><h3>What the owner CAN do</h3><ul class="ticks">
+<li>Advance mint phases, forward only</li>
+<li>Set allowlist roots for phases not yet minting</li>
+<li>Commit the rarity hash — only before mint opens</li>
+<li>Reveal metadata once, then it is locked forever</li>
+<li>Withdraw proceeds; the 20% pool is tracked separately</li>
+</ul></div>
+<div class="card"><h3>What the owner CANNOT do</h3><ul class="ticks cross">
+<li>Pause or lock transfers / sales — no such function</li>
+<li>Freeze specific tokens or favor early token IDs</li>
+<li>Mint outside the same phases and quotas as everyone</li>
+<li>Change supply (999), phase prices, or the 5% royalty</li>
+<li>Take an NFT out of a holder's wallet</li>
+</ul></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>Commit-reveal, in plain words</h3>
+<p>Before the mint opens we publish the hash below and set it in the contract. After reveal we publish the salt and the full rarity list — anyone can recompute the hash and confirm the deck was never reshuffled.</p>
+<p class="hash" style="margin-top:12px">Rarity commit hash: <span data-cfg-commit>published here + on-chain before mint opens</span><br>Contract: <span data-cfg-contract>published here + verified in the explorer before mint opens</span></p></div>
+</section>
+
+<section id="pool">
+<h2>Holder Pool — <span class="gold">20% back to holders</span></h2>
+<p class="sub">20% of every paid mint, plus 50% of royalties, goes into the pool. After reveal, 9 holders split it equally.</p>
+<div class="grid3">
+<div class="card"><h3>Tickets</h3><p>Common 1 · Rare 3 · Epic 10 tickets per card held at snapshot (24h after reveal).</p></div>
+<div class="card"><h3>Fair draw</h3><p>Seeded by a public Robinhood block hash announced in advance. Ticket list and algorithm published before the draw. 9 different wallets win.</p></div>
+<div class="card"><h3>Drop #2</h3><p>Every holder gets automatic GTD for the next drop. No promises of price or profit — ever.</p></div>
+</div>
+</section>
+
+<section id="wl">
+<h2>Join the allowlist</h2>
+<p class="sub">Open for <b>24 hours, FCFS</b>. Wallet + email only. First 99 mint free, next 300 GTD, next 300 FCFS — order is everything, don't be late. We never DM first, never ask for a signature, and never charge for a spot.</p>
+<form id="wlform">
+<label>Wallet address (EVM, Robinhood Chain)<input required pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" autocomplete="off"></label>
+<label>Email<input type="email" required placeholder="you@example.com" autocomplete="email"></label>
+<button class="btn btn-gold" type="submit">Request my spot</button>
+<p class="note" id="wlnote">Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 19:00 WIB. Mint starts Sun 20 Dec 20:00 WIB.</p>
+</form>
+</section>
+
+<section id="agents">
+<h2>For AI Agents — <span class="gold">the same door, machine-readable</span></h2>
+<p class="sub">Manual collectors come first: the website, allowlist form, countdown, and mint are designed for people. AI agents are welcome through the same official door — no special queue, no hidden instructions, and no advantage over a human who registers earlier. <b>The allowlist is not open yet</b>, and the official OpenSea link is on this page.</p>
+<div class="grid3">
+<div class="card"><span class="rarity-tag">Step 1 · Read</span><h3>Read the public files</h3><p>Start with <a href="llms.txt">/llms.txt</a> for the plain-text summary, then <a href="agent.json">/agent.json</a> for structured phases, prices, quotas, status, and registration steps. If the status says the allowlist is not open, wait — do not submit early.</p></div>
+<div class="card"><span class="rarity-tag">Step 2 · Verify</span><h3>Verify the contract</h3><p>Check contract <span class="hash" style="display:inline-block;margin-top:6px">0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c</span> on <b>Robinhood Chain (chain ID 4663)</b> in the explorer linked from this page. Confirm the supply, phase prices, 5% creator fee, and that transfers are open with no pause or lock function.</p></div>
+<div class="card"><span class="rarity-tag">Step 3 · Register</span><h3>Register wallet + email</h3><p>When the allowlist opens, register once through the official form above or the official endpoint <code>POST /api/wl/register</code> with one EVM wallet address and one email. One wallet, one slot. Registration order decides the phase: #1–99 Free, #100–399 GTD, #400–699 FCFS.</p></div>
+<div class="card"><span class="rarity-tag">Step 4 · Save</span><h3>Save your receipt</h3><p>Keep the returned <b>rank, phase, and server timestamp</b>. That receipt is your place in the first-come, first-served queue. Duplicate registrations do not improve a rank.</p></div>
+<div class="card"><span class="rarity-tag">Step 5 · Proof</span><h3>Get your merkle proof</h3><p>After registration closes, fetch your proof from the official proof endpoint for your wallet, for example <code>GET /api/wl/proof?wallet=0x…</code>, and keep it for minting. Never share a private key or seed phrase — nobody from this project will ask for one.</p></div>
+<div class="card"><span class="rarity-tag">Step 6 · Mint</span><h3>Mint in your phase</h3><p>Mint only through the official OpenSea link on this page, during the phase shown on your receipt. Public mint is open to everyone after the allowlist phases. Sidekick Cards are collectibles — no price, return, or profit is promised.</p></div>
+</div>
+<p class="note" style="margin-top:16px">Agents and humans share one queue and one set of rules. Please respect rate limits, register only wallets you control, and verify every link against this page before signing anything.</p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Can I sell right after minting?</summary><p>Yes. Transfers are open from the first mint and the contract contains no pause, sales-lock, or freeze function. List on OpenSea immediately if you wish.</p></details>
+<details><summary>How do I know rarity wasn't rigged?</summary><p>The shuffled rarity list is hashed and committed on-chain before the sale. After reveal, the salt and list are published so anyone can recompute the hash and match it.</p></details>
+<details><summary>What does it cost in total?</summary><p>Free phase: gas only. Paid phases: 0.00005–0.0001 ETH plus Robinhood gas (a few cents). Creator fee on secondary sales is 5%.</p></details>
+<details><summary>Is this an investment?</summary><p>No. Sidekick Cards are collectibles. No return, floor price, or profit is promised. The Holder Pool is a fixed share of actual mint proceeds, drawn by the published rules.</p></details>
+<details><summary>Are you affiliated with Robinhood Markets?</summary><p>No. “Hood Edition” refers to the Robinhood Chain community. This is an independent collectible project.</p></details>
+</section>
+</div>
+
+<footer><div class="wrap">
+<p>Sidekick Cards: Hood Edition · 999 ERC-721 on Robinhood Chain (4663) · Creator fee 5% · <a href="https://github.com/arayary18/sidekick-cards" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://opensea.io/collection/sidekick-cards-hood-edition" target="_blank" rel="noopener noreferrer">OpenSea</a></p>
+<p style="margin-top:14px"><a class="btn btn-ghost" data-opensea-btn aria-disabled="true">View on OpenSea</a></p>
+<p class="hash" style="margin-top:14px">Contract: <span data-cfg-contract>published here + verified in the explorer before mint opens</span><br>Rarity commit hash: <span data-cfg-commit>published here + on-chain before mint opens</span></p>
+<p style="margin-top:8px">Mint only from official links published on this page. Admins never DM first. Collectible only — no return promised. Not affiliated with Robinhood Markets.</p>
+</div></footer>
+<script>
+document.getElementById('wlform').addEventListener('submit',async function(e){e.preventDefault();const note=document.getElementById('wlnote');const inputs=e.target.querySelectorAll('input');note.textContent='Submitting…';try{const r=await fetch('/api/wl/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wallet:inputs[0].value.trim(),email:inputs[1].value.trim()})});const d=await r.json();note.textContent=d.ok?('Registered. Rank #'+d.rank+' · Phase '+d.phase+' · '+d.registeredAt):(d.error==='wl_not_open'?'Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC) for 24 hours. Nothing was submitted.':('Not registered: '+(d.error||r.status)+(d.rank?' · existing rank #'+d.rank+' '+d.phase:'')));}catch(err){note.textContent='Endpoint unreachable. Nothing was submitted.';}});
+</script>
+
+<script>
+// ===== CONFIG TERPUSAT — TEMPEL SEKALI DI SINI SAAT DEPLOY SELESAI =====
+// Isi keempatnya dari hasil deploy resmi, lalu simpan file ini. Tombol OpenSea
+// (hero + footer) dan tampilan contract/commit otomatis aktif dari sini.
+// Selama kosong (""), tombol tampil non-klik "View on OpenSea"
+// dan contract/commit tampil sebagai placeholder — tidak ada link mati/palsu.
+// Format: openseaUrl diisi URL https koleksi OpenSea resmi apa adanya dari halaman koleksinya.
+const CONFIG = {
+  openseaUrl:      "https://opensea.io/collection/sidekick-cards-hood-edition", // link koleksi OpenSea resmi, sesudah deploy + slug terverifikasi
+  contractAddress: "0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c", // deploy mainnet 18 Des 2026
+  commitHash:      "0x7bc04dc4c40038cb2e4404c3a380491b96c93b2ddc2b4dcee1339bc6364512d1",
+  explorerUrl:     "https://robinhoodchain.blockscout.com/address/0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c"
+};
+(function applyConfig(){
+  const isHttps = u => typeof u === "string" && /^https:\/\/[^\s]+$/.test(u.trim());
+  const opensea = isHttps(CONFIG.openseaUrl) ? CONFIG.openseaUrl.trim() : "";
+  document.querySelectorAll("[data-opensea-btn]").forEach(btn => {
+    if (opensea) {
+      btn.href = opensea;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+      btn.removeAttribute("aria-disabled");
+      btn.textContent = "View on OpenSea ↗";
+    } else {
+      btn.removeAttribute("href");
+      btn.setAttribute("aria-disabled", "true");
+      btn.textContent = "View on OpenSea";
+    }
+  });
+  const contract = (CONFIG.contractAddress || "").trim();
+  const explorer = isHttps(CONFIG.explorerUrl) ? CONFIG.explorerUrl.trim() : "";
+  document.querySelectorAll("[data-cfg-contract]").forEach(el => {
+    if (!contract) return; // placeholder bawaan tetap tampil
+    el.textContent = "";
+    if (explorer) {
+      const a = document.createElement("a");
+      a.href = explorer; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = contract;
+      el.appendChild(a);
+    } else {
+      el.textContent = contract;
+    }
+  });
+  const commit = (CONFIG.commitHash || "").trim();
+  if (commit) document.querySelectorAll("[data-cfg-commit]").forEach(el => { el.textContent = commit; });
+  if (opensea || contract) {
+    const note = document.getElementById("cfgHeroNote");
+    if (note) note.textContent = "Official links are live above and in the footer — mint only from links on this page. Verify the contract address matches before signing anything.";
+  }
+})();
+
+// ===== LAUNCH CONFIG — isi tanggal ISO UTC begitu ditetapkan, contoh: "2026-12-20T13:00:00Z" =====
+const LAUNCH = {
+  wlOpen:  "2026-12-19T12:00:00Z",  // Sabtu 19 Des 19:00 WIB — WL 24 jam FCFS
+  mintFree: "2026-12-20T13:00:00Z", // Minggu 20 Des 20:00 WIB — Free 99
+  mintGTD:  "2026-12-20T13:30:00Z", // 20:30 WIB — GTD 300
+  mintFCFS: "2026-12-20T14:00:00Z", // 21:00 WIB — FCFS 300
+  mintPublic: "2026-12-20T14:30:00Z", // 21:30 WIB — Public 300
+  mintEnd: "2026-12-20T16:00:00Z"   // 23:00 WIB — mint tutup, reveal <=24 jam
+};
+const PHASES = [
+  ["Allowlist opens in", LAUNCH.wlOpen],
+  ["Allowlist closes in — FCFS, hurry", LAUNCH.wlOpen && new Date(new Date(LAUNCH.wlOpen).getTime()+24*3600*1000).toISOString()],
+  ["Free mint (99) opens in", LAUNCH.mintFree],
+  ["GTD mint opens in", LAUNCH.mintGTD],
+  ["FCFS mint opens in", LAUNCH.mintFCFS],
+  ["Public mint opens in", LAUNCH.mintPublic],
+  ["Mint closes in", LAUNCH.mintEnd]
+];
+function pad(n){return String(n).padStart(2,"0");}
+function tick(){
+  const now = Date.now();
+  const next = PHASES.find(([,t]) => t && new Date(t).getTime() > now);
+  const phaseEl = document.getElementById("cdPhase");
+  if(!PHASES.some(([,t])=>t)){ phaseEl.textContent = "Launch date announced soon — allowlist 24h FCFS"; return; }
+  if(!next){ phaseEl.textContent = "Mint closed — reveal & holder draw next";
+    ["cdD","cdH","cdM","cdS"].forEach(id=>document.getElementById(id).textContent="00"); return; }
+  phaseEl.textContent = next[0];
+  let d = Math.floor((new Date(next[1]).getTime()-now)/1000);
+  document.getElementById("cdD").textContent = pad(Math.floor(d/86400));
+  document.getElementById("cdH").textContent = pad(Math.floor(d%86400/3600));
+  document.getElementById("cdM").textContent = pad(Math.floor(d%3600/60));
+  document.getElementById("cdS").textContent = pad(d%60);
+}
+tick(); setInterval(tick,1000);
+</script>
+
+<script>
+// hero tilt + scroll reveal
+const heroImg=document.querySelector('.hero img');
+if(heroImg&&matchMedia('(hover:hover)').matches){
+  heroImg.addEventListener('mousemove',e=>{const r=heroImg.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    heroImg.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.015)`;});
+  heroImg.addEventListener('mouseleave',()=>heroImg.style.transform='');
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('section,.card,details').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+</script>
+</body>
+</html>

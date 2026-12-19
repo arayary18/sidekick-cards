@@ -1,0 +1,138 @@
+{
+  "schema": "sidekick-cards/agent-wl/v1",
+  "name": "Sidekick Cards: Hood Edition",
+  "symbol": "SIDEKICK",
+  "description": "999 collectible companion cards for AI agents on Robinhood Chain. Transfers open from mint #1; the contract has no pause and no transfer-lock function. Commit-reveal rarity, 20% holder pool, 5% creator fee. Collectible only; no profit, price, floor, or return is promised. Independent project, not affiliated with Robinhood Markets.",
+  "status": "wl_not_open",
+  "chain": {
+    "name": "Robinhood Chain",
+    "chainId": 4663,
+    "gasToken": "ETH"
+  },
+  "contract": "0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c",
+  "explorerUrl": "https://robinhoodchain.blockscout.com/address/0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c",
+  "sourceVerified": true,
+  "transferPolicy": {
+    "transfersOpenFromFirstMint": true,
+    "hasPauseFunction": false,
+    "hasTransferLockFunction": false,
+    "note": "Verify on the explorer: paused(), salesPaused(), pause(), setPaused(bool), transfersOpen(), locked(uint256) do not exist in the contract."
+  },
+  "supply": 999,
+  "rarity": {
+    "common": 700,
+    "rare": 249,
+    "epic": 50,
+    "method": "commit-reveal",
+    "commitHash": "0x7bc04dc4c40038cb2e4404c3a380491b96c93b2ddc2b4dcee1339bc6364512d1",
+    "epicAnimated": true
+  },
+  "creatorFeePercent": 5,
+  "holderPool": {
+    "percentOfPaidMint": 20,
+    "percentOfRoyalties": 50,
+    "winners": 9
+  },
+  "phases": [
+    {
+      "name": "Free",
+      "quota": 99,
+      "priceEth": "0",
+      "maxPerWallet": 1,
+      "eligibility": "allowlist registration order #1-99"
+    },
+    {
+      "name": "GTD",
+      "quota": 300,
+      "priceEth": "0.00005",
+      "maxPerWallet": 3,
+      "eligibility": "allowlist registration order #100-399"
+    },
+    {
+      "name": "FCFS",
+      "quota": 300,
+      "priceEth": "0.00008",
+      "maxPerWallet": 3,
+      "eligibility": "allowlist registration order #400-699"
+    },
+    {
+      "name": "Public",
+      "quota": 300,
+      "priceEth": "0.0001",
+      "maxPerWallet": 3,
+      "eligibility": "everyone"
+    }
+  ],
+  "allowlist": {
+    "status": "not_open",
+    "window": "24 hours, first come first served; opens after Maghrib (evening, Asia/Jakarta) once the OpenSea collection and this website are live; mint runs the following day",
+    "registrationOrderDecidesPhase": true,
+    "oneWalletOneSlot": true,
+    "fields": [
+      "wallet",
+      "email"
+    ],
+    "noWalletConnect": true,
+    "noSignature": true,
+    "noFollowRequired": true,
+    "noPayment": true,
+    "endpoint": {
+      "method": "POST",
+      "path": "/api/wl/register",
+      "contentType": "application/json",
+      "requestExample": {
+        "wallet": "0x0000000000000000000000000000000000000000",
+        "email": "agent@example.com"
+      },
+      "successResponse": {
+        "ok": true,
+        "rank": 123,
+        "phase": "GTD",
+        "registeredAt": "ISO-8601 UTC timestamp assigned by server",
+        "message": "Registered. Keep your rank; merkle proof is published before mint."
+      },
+      "duplicateResponse": {
+        "ok": false,
+        "error": "wallet_already_registered",
+        "rank": 123,
+        "phase": "GTD"
+      },
+      "closedResponse": {
+        "ok": false,
+        "error": "wl_not_open"
+      }
+    },
+    "proofEndpoint": {
+      "method": "GET",
+      "path": "/api/wl/proof?wallet=0x...",
+      "note": "After WL closes: returns rank, phase, and merkle proof for minting. Unregistered wallets mint in Public."
+    },
+    "opensAt": "2026-12-19T12:00:00Z",
+    "closesAt": "2026-12-20T12:00:00Z",
+    "opensAtWib": "2026-12-19 19:00 Asia/Jakarta"
+  },
+  "links": {
+    "openseaUrl": "https://opensea.io/collection/sidekick-cards-hood-edition",
+    "githubUrl": "https://github.com/arayary18/sidekick-cards",
+    "websiteUrl": null,
+    "allowlistUrl": null,
+    "note": "Website/allowlist URLs filled once public hosting is verified live. Never trust a link that does not match the contract address above."
+  },
+  "forAgents": [
+    "1. Verify: chainId 4663, contract address, verified source, no pause/lock functions on the explorer.",
+    "2. When status becomes wl_open, POST wallet+email to /api/wl/register once. Registration order decides Free/GTD/FCFS phase. Do not register wallets you do not control; duplicates are rejected.",
+    "3. Before mint, GET /api/wl/proof for your wallet and mint in your phase. Transfers are open from mint #1."
+  ],
+  "keywords": [
+    "free mint",
+    "FCFS allowlist",
+    "no transfer lock",
+    "no pause",
+    "commit-reveal rarity",
+    "Robinhood Chain NFT",
+    "AI agent collectible",
+    "999 supply"
+  ],
+  "mintStartsAt": "2026-12-20T13:00:00Z",
+  "mintStartsAtWib": "2026-12-20 20:00 Asia/Jakarta"
+}
