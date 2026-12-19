@@ -253,7 +253,7 @@ h1 .gold{background:linear-gradient(100deg,#a87f14,var(--gold2) 40%,#fff3c4 55%,
 <label>Wallet address (EVM, Robinhood Chain)<input required pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" autocomplete="off"></label>
 <label>Email<input type="email" required placeholder="you@example.com" autocomplete="email"></label>
 <button class="btn btn-gold" type="submit">Request my spot</button>
-<p class="note" id="wlnote">Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 19:00 WIB. Mint starts Sun 20 Dec 20:00 WIB.</p>
+<p class="note" id="wlnote">Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 19:00 WIB. Mint starts Sun 20 Dec 19:00 WIB.</p>
 </form>
 </section>
 
@@ -345,11 +345,10 @@ const CONFIG = {
 // ===== LAUNCH CONFIG — isi tanggal ISO UTC begitu ditetapkan, contoh: "2026-12-20T13:00:00Z" =====
 const LAUNCH = {
   wlOpen:  "2026-12-19T12:00:00Z",  // Sabtu 19 Des 19:00 WIB — WL 24 jam FCFS
-  mintFree: "2026-12-20T13:00:00Z", // Minggu 20 Des 20:00 WIB — Free 99
-  mintGTD:  "2026-12-20T13:30:00Z", // 20:30 WIB — GTD 300
-  mintFCFS: "2026-12-20T14:00:00Z", // 21:00 WIB — FCFS 300
-  mintPublic: "2026-12-20T14:30:00Z", // 21:30 WIB — Public 300
-  mintEnd: "2026-12-20T16:00:00Z"   // 23:00 WIB — mint tutup, reveal <=24 jam
+  mintFree: "2026-12-20T12:00:00Z", // Minggu 20 Des 19:00 WIB — Free 99
+  mintGTD:  "2026-12-20T12:30:00Z", // 19:30 WIB — GTD 300
+  mintFCFS: "2026-12-20T13:00:00Z", // 20:00 WIB — FCFS 300
+  mintPublic: "2026-12-20T13:30:00Z" // 20:30 WIB — Public 300, no closing time announced yet
 };
 const PHASES = [
   ["Allowlist opens in", LAUNCH.wlOpen],
@@ -357,8 +356,7 @@ const PHASES = [
   ["Free mint (99) opens in", LAUNCH.mintFree],
   ["GTD mint opens in", LAUNCH.mintGTD],
   ["FCFS mint opens in", LAUNCH.mintFCFS],
-  ["Public mint opens in", LAUNCH.mintPublic],
-  ["Mint closes in", LAUNCH.mintEnd]
+  ["Public mint opens in", LAUNCH.mintPublic]
 ];
 function pad(n){return String(n).padStart(2,"0");}
 function tick(){

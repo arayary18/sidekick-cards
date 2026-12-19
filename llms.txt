@@ -25,7 +25,7 @@
 
 ## Allowlist (WL) — status: NOT OPEN YET
 - Window: 24 hours, first come first served. Opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 2026
-  19:00 WIB (12:00 UTC). Mint starts Sun 20 Dec 2026 20:00 WIB (13:00 UTC).
+  19:00 WIB (12:00 UTC). Mint starts Sun 20 Dec 2026 19:00 WIB (12:00 UTC).
 - Registration order decides your phase. One wallet, one slot.
 - Fields: wallet + email only. No wallet connect, no signature, no follow,
   no payment to register.
