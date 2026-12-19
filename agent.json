@@ -114,9 +114,9 @@
   "links": {
     "openseaUrl": "https://opensea.io/collection/sidekick-cards-hood-edition",
     "githubUrl": "https://github.com/arayary18/sidekick-cards",
-    "websiteUrl": null,
-    "allowlistUrl": null,
-    "note": "Website/allowlist URLs filled once public hosting is verified live. Never trust a link that does not match the contract address above."
+    "websiteUrl": "https://sidekick-cards.vercel.app/",
+    "allowlistUrl": "https://sidekick-cards.vercel.app/#mint",
+    "note": "Official website live. WL opens 2026-12-19T12:00:00Z, closes 2026-12-20T12:00:00Z; compare opensAt/closesAt with current time, the register endpoint response is authoritative. Never trust a link that does not match the contract address above."
   },
   "forAgents": [
     "1. Verify: chainId 4663, contract address, verified source, no pause/lock functions on the explorer.",
