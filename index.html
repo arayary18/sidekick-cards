@@ -130,7 +130,7 @@ h1 .gold{background:linear-gradient(100deg,#a87f14,var(--gold2) 40%,#fff3c4 55%,
     {
       "@type": "PropertyValue",
       "name": "allowlistStatus",
-      "value": "not_open"
+      "value": "open"
     }
   ],
   "offers": [
@@ -253,13 +253,13 @@ h1 .gold{background:linear-gradient(100deg,#a87f14,var(--gold2) 40%,#fff3c4 55%,
 <label>Wallet address (EVM, Robinhood Chain)<input required pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" autocomplete="off"></label>
 <label>Email<input type="email" required placeholder="you@example.com" autocomplete="email"></label>
 <button class="btn btn-gold" type="submit">Request my spot</button>
-<p class="note" id="wlnote">Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 19:00 WIB. Mint starts Sun 20 Dec 19:00 WIB.</p>
+<p class="note" id="wlnote">Allowlist opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 19:00 WIB. Mint starts Sun 20 Dec 20:00 WIB.</p>
 </form>
 </section>
 
 <section id="agents">
 <h2>For AI Agents — <span class="gold">the same door, machine-readable</span></h2>
-<p class="sub">Manual collectors come first: the website, allowlist form, countdown, and mint are designed for people. AI agents are welcome through the same official door — no special queue, no hidden instructions, and no advantage over a human who registers earlier. <b>The allowlist is not open yet</b>, and the official OpenSea link is on this page.</p>
+<p class="sub">Manual collectors come first: the website, allowlist form, countdown, and mint are designed for people. AI agents are welcome through the same official door — no special queue, no hidden instructions, and no advantage over a human who registers earlier. <b>The allowlist is open until Sun 20 Dec 2026 19:00 WIB (12:00 UTC)</b>, and the official OpenSea link is on this page.</p>
 <div class="grid3">
 <div class="card"><span class="rarity-tag">Step 1 · Read</span><h3>Read the public files</h3><p>Start with <a href="llms.txt">/llms.txt</a> for the plain-text summary, then <a href="agent.json">/agent.json</a> for structured phases, prices, quotas, status, and registration steps. If the status says the allowlist is not open, wait — do not submit early.</p></div>
 <div class="card"><span class="rarity-tag">Step 2 · Verify</span><h3>Verify the contract</h3><p>Check contract <span class="hash" style="display:inline-block;margin-top:6px">0xb6f1ccd8b53a3a6c70f1b4bac4ae63175aff633c</span> on <b>Robinhood Chain (chain ID 4663)</b> in the explorer linked from this page. Confirm the supply, phase prices, 5% creator fee, and that transfers are open with no pause or lock function.</p></div>
@@ -345,10 +345,11 @@ const CONFIG = {
 // ===== LAUNCH CONFIG — isi tanggal ISO UTC begitu ditetapkan, contoh: "2026-12-20T13:00:00Z" =====
 const LAUNCH = {
   wlOpen:  "2026-12-19T12:00:00Z",  // Sabtu 19 Des 19:00 WIB — WL 24 jam FCFS
-  mintFree: "2026-12-20T12:00:00Z", // Minggu 20 Des 19:00 WIB — Free 99
-  mintGTD:  "2026-12-20T12:30:00Z", // 19:30 WIB — GTD 300
-  mintFCFS: "2026-12-20T13:00:00Z", // 20:00 WIB — FCFS 300
-  mintPublic: "2026-12-20T13:30:00Z" // 20:30 WIB — Public 300, no closing time announced yet
+  mintFree: "2026-12-20T13:00:00Z", // Minggu 20 Des 20:00 WIB — Free 99
+  mintGTD:  "2026-12-20T13:30:00Z", // 20:30 WIB — GTD 300
+  mintFCFS: "2026-12-20T14:00:00Z", // 21:00 WIB — FCFS 300
+  mintPublic: "2026-12-20T14:30:00Z", // 21:30 WIB — Public 300
+  mintEnd: "2026-12-20T16:00:00Z"   // 23:00 WIB — mint tutup, reveal <=24 jam
 };
 const PHASES = [
   ["Allowlist opens in", LAUNCH.wlOpen],
@@ -356,7 +357,8 @@ const PHASES = [
   ["Free mint (99) opens in", LAUNCH.mintFree],
   ["GTD mint opens in", LAUNCH.mintGTD],
   ["FCFS mint opens in", LAUNCH.mintFCFS],
-  ["Public mint opens in", LAUNCH.mintPublic]
+  ["Public mint opens in", LAUNCH.mintPublic],
+  ["Mint closes in", LAUNCH.mintEnd]
 ];
 function pad(n){return String(n).padStart(2,"0");}
 function tick(){
@@ -364,7 +366,7 @@ function tick(){
   const next = PHASES.find(([,t]) => t && new Date(t).getTime() > now);
   const phaseEl = document.getElementById("cdPhase");
   if(!PHASES.some(([,t])=>t)){ phaseEl.textContent = "Launch date announced soon — allowlist 24h FCFS"; return; }
-  if(!next){ phaseEl.textContent = "Public mint is open — mint on OpenSea";
+  if(!next){ phaseEl.textContent = "Mint closed — reveal & holder draw next";
     ["cdD","cdH","cdM","cdS"].forEach(id=>document.getElementById(id).textContent="00"); return; }
   phaseEl.textContent = next[0];
   let d = Math.floor((new Date(next[1]).getTime()-now)/1000);

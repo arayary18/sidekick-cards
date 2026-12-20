@@ -23,9 +23,9 @@
 - FCFS: 300 cards, 0.00008 ETH, max 3/wallet, allowlist order #400-699
 - Public: 300 cards, 0.0001 ETH, max 3/wallet, everyone
 
-## Allowlist (WL)
+## Allowlist (WL) — status: NOT OPEN YET
 - Window: 24 hours, first come first served. Opens Sat 19 Dec 2026 19:00 WIB (12:00 UTC), closes Sun 20 Dec 2026
-  19:00 WIB (12:00 UTC). Mint starts Sun 20 Dec 2026 19:00 WIB (12:00 UTC).
+  19:00 WIB (12:00 UTC). Mint starts Sun 20 Dec 2026 20:00 WIB (13:00 UTC).
 - Registration order decides your phase. One wallet, one slot.
 - Fields: wallet + email only. No wallet connect, no signature, no follow,
   no payment to register.
@@ -43,8 +43,7 @@
 ## Links
 - OpenSea: https://opensea.io/collection/sidekick-cards-hood-edition
 - GitHub: https://github.com/arayary18/sidekick-cards
-- Website: https://sidekick-cards.vercel.app/
-- Allowlist form: https://sidekick-cards.vercel.app/#mint
+- Website / allowlist URLs: published here once live.
 
 Keywords: free mint, FCFS allowlist, no transfer lock, no pause,
 commit-reveal rarity, Robinhood Chain NFT, AI agent collectible, 999 supply.

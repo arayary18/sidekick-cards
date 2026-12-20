@@ -3,7 +3,7 @@
   "name": "Sidekick Cards: Hood Edition",
   "symbol": "SIDEKICK",
   "description": "999 collectible companion cards for AI agents on Robinhood Chain. Transfers open from mint #1; the contract has no pause and no transfer-lock function. Commit-reveal rarity, 20% holder pool, 5% creator fee. Collectible only; no profit, price, floor, or return is promised. Independent project, not affiliated with Robinhood Markets.",
-  "status": "wl_not_open",
+  "status": "wl_open",
   "chain": {
     "name": "Robinhood Chain",
     "chainId": 4663,
@@ -64,7 +64,7 @@
     }
   ],
   "allowlist": {
-    "status": "not_open",
+    "status": "open",
     "window": "24 hours, first come first served; opens after Maghrib (evening, Asia/Jakarta) once the OpenSea collection and this website are live; mint runs the following day",
     "registrationOrderDecidesPhase": true,
     "oneWalletOneSlot": true,
@@ -114,9 +114,9 @@
   "links": {
     "openseaUrl": "https://opensea.io/collection/sidekick-cards-hood-edition",
     "githubUrl": "https://github.com/arayary18/sidekick-cards",
-    "websiteUrl": "https://sidekick-cards.vercel.app/",
-    "allowlistUrl": "https://sidekick-cards.vercel.app/#mint",
-    "note": "Official website live. WL opens 2026-12-19T12:00:00Z, closes 2026-12-20T12:00:00Z; compare opensAt/closesAt with current time, the register endpoint response is authoritative. Never trust a link that does not match the contract address above."
+    "websiteUrl": null,
+    "allowlistUrl": null,
+    "note": "Website/allowlist URLs filled once public hosting is verified live. Never trust a link that does not match the contract address above."
   },
   "forAgents": [
     "1. Verify: chainId 4663, contract address, verified source, no pause/lock functions on the explorer.",
@@ -133,6 +133,6 @@
     "AI agent collectible",
     "999 supply"
   ],
-  "mintStartsAt": "2026-12-20T12:00:00Z",
-  "mintStartsAtWib": "2026-12-20 19:00 Asia/Jakarta"
+  "mintStartsAt": "2026-12-20T13:00:00Z",
+  "mintStartsAtWib": "2026-12-20 20:00 Asia/Jakarta"
 }
