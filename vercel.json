@@ -1,1 +1,1 @@
-{"cleanUrls":true}
+{"cleanUrls":true,"headers":[{"source":"/aegis/:id(\\d+)","headers":[{"key":"Content-Type","value":"application/json"}]},{"source":"/sidekick/:id(\\d+)","headers":[{"key":"Content-Type","value":"application/json"}]}]}
