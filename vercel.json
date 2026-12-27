@@ -46,42 +46,46 @@
    ]
   }
  ],
- "rewrites": [
-  {
-   "source": "/pocket-pack/sealed/:id(\\d+)",
-   "destination": "/api/pocket-meta?kind=sealed&id=:id"
-  },
-  {
-   "source": "/pocket-pack/reveal/:id(\\d+)",
-   "destination": "/api/pocket-meta?kind=reveal&id=:id"
-  },
-  {
-   "source": "/aegis/img/:id.jpg",
-   "destination": "/api/media?kind=aegis-img&id=:id"
-  },
-  {
-   "source": "/aegis/anim/:id.mp4",
-   "destination": "/api/media?kind=aegis-anim&id=:id"
-  },
-  {
-   "source": "/sidekick/img/:id.jpg",
-   "destination": "/api/media?kind=sidekick-img&id=:id"
-  },
-  {
-   "source": "/sidekick/anim/:id.mp4",
-   "destination": "/api/media?kind=sidekick-anim&id=:id"
-  },
-  {
-   "source": "/pocket-pack/images/sealed.webp",
-   "destination": "/api/media?kind=pocket-sealed"
-  },
-  {
-   "source": "/pocket-pack/images/:id.webp",
-   "destination": "/api/media?kind=pocket-img&id=:id"
-  },
-  {
-   "source": "/pocket-pack/animations/:id.mp4",
-   "destination": "/api/media?kind=pocket-anim&id=:id"
-  }
- ]
+ "rewrites": {
+  "beforeFiles": [
+   {
+    "source": "/pocket-pack/sealed/:id(\\d+)",
+    "destination": "/api/pocket-meta?kind=sealed&id=:id"
+   },
+   {
+    "source": "/pocket-pack/reveal/:id(\\d+)",
+    "destination": "/api/pocket-meta?kind=reveal&id=:id"
+   }
+  ],
+  "afterFiles": [
+   {
+    "source": "/aegis/img/:id.jpg",
+    "destination": "/api/media?kind=aegis-img&id=:id"
+   },
+   {
+    "source": "/aegis/anim/:id.mp4",
+    "destination": "/api/media?kind=aegis-anim&id=:id"
+   },
+   {
+    "source": "/sidekick/img/:id.jpg",
+    "destination": "/api/media?kind=sidekick-img&id=:id"
+   },
+   {
+    "source": "/sidekick/anim/:id.mp4",
+    "destination": "/api/media?kind=sidekick-anim&id=:id"
+   },
+   {
+    "source": "/pocket-pack/images/sealed.webp",
+    "destination": "/api/media?kind=pocket-sealed"
+   },
+   {
+    "source": "/pocket-pack/images/:id.webp",
+    "destination": "/api/media?kind=pocket-img&id=:id"
+   },
+   {
+    "source": "/pocket-pack/animations/:id.mp4",
+    "destination": "/api/media?kind=pocket-anim&id=:id"
+   }
+  ]
+ }
 }
